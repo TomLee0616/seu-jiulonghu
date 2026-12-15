@@ -1,0 +1,224 @@
+﻿1
+00:00:00,167 --> 00:00:04,083
+东南大学九龙湖校区 · 南门
+Southeast University · Jiulonghu Campus · South Gate
+
+2
+00:00:04,250 --> 00:00:06,542
+行政楼
+Administration Building
+
+3
+00:00:06,792 --> 00:00:09,750
+中央大道
+Central Avenue
+
+4
+00:00:10,042 --> 00:00:12,375
+大草坪
+Great Lawn
+
+5
+00:00:12,500 --> 00:00:14,583
+月牙湾
+Crescent Bay
+
+6
+00:00:14,708 --> 00:00:17,417
+李文正图书馆
+Li Wenzheng Library
+
+7
+00:00:17,917 --> 00:00:21,375
+纪忠楼
+Jizhong Hall
+
+8
+00:00:21,792 --> 00:00:25,208
+九曲桥
+Nine-Bend Bridge
+
+9
+00:00:25,417 --> 00:00:27,958
+文科楼
+Humanities Buildings
+
+10
+00:00:28,500 --> 00:00:35,000
+九龙湖
+Jiulong Lake
+
+11
+00:00:35,625 --> 00:00:38,833
+九龙湖宾馆
+Jiulonghu Hotel
+
+12
+00:00:39,083 --> 00:00:42,167
+钟山书院
+Zhongshan College
+
+13
+00:00:43,000 --> 00:00:47,125
+两江西路
+Liangjiang West Road
+
+14
+00:00:48,167 --> 00:00:52,958
+橘园
+Juyuan Residences
+
+15
+00:00:53,167 --> 00:00:55,917
+橘园运动场
+Juyuan Athletics Field
+
+16
+00:00:56,375 --> 00:00:58,458
+能环科研综合楼
+Energy and Environment Research Building
+
+17
+00:00:58,625 --> 00:01:01,917
+新工科综合楼
+Emerging Engineering Complex
+
+18
+00:01:02,250 --> 00:01:05,125
+计算机楼
+Computer Science Building
+
+19
+00:01:05,500 --> 00:01:08,292
+金智楼
+Jinzhi Building
+
+20
+00:01:08,542 --> 00:01:11,833
+田家炳楼
+Tin Ka Ping Building
+
+21
+00:01:12,333 --> 00:01:17,042
+梅园
+Meiyuan Residences
+
+22
+00:01:17,333 --> 00:01:19,958
+梅园运动场
+Meiyuan Athletics Field
+
+23
+00:01:20,375 --> 00:01:23,500
+东门广场
+East Gate Plaza
+
+24
+00:01:24,083 --> 00:01:30,208
+九龙湖体育馆
+Jiulonghu Gymnasium
+
+25
+00:01:30,583 --> 00:01:32,958
+教二楼
+Teaching Building 2
+
+26
+00:01:33,250 --> 00:01:36,250
+教一楼
+Teaching Building 1
+
+27
+00:01:36,458 --> 00:01:39,500
+公共教学楼群
+Classroom Complex
+
+28
+00:01:39,708 --> 00:01:42,375
+教八楼
+Teaching Building 8
+
+29
+00:01:42,583 --> 00:01:46,500
+大学生活动中心 · 焦廷标馆
+Student Activity Center · Jiao Tingbiao Hall
+
+30
+00:01:46,583 --> 00:01:48,625
+游泳馆
+Aquatics Center
+
+31
+00:01:48,750 --> 00:01:50,917
+桃园运动场
+Taoyuan Athletics Field
+
+32
+00:01:51,042 --> 00:01:53,875
+桃园
+Taoyuan Residences
+
+33
+00:01:54,042 --> 00:01:57,250
+兰园
+Lanyuan Residences
+
+34
+00:01:57,417 --> 00:01:59,500
+北门
+North Gate
+
+35
+00:01:59,625 --> 00:02:02,000
+信息电子教学综合楼
+Information and Electronics Building
+
+36
+00:02:02,083 --> 00:02:04,292
+生医科研综合楼
+Biomedical Research Building
+
+37
+00:02:04,583 --> 00:02:07,875
+至善亭
+Zhishan Pavilion
+
+38
+00:02:08,167 --> 00:02:11,292
+经管楼
+Economics and Management Building
+
+39
+00:02:11,542 --> 00:02:13,792
+图书馆北广场
+Library North Plaza
+
+40
+00:02:14,000 --> 00:02:16,417
+化学化工楼
+Chemistry and Chemical Engineering Building
+
+41
+00:02:16,542 --> 00:02:18,375
+材料楼
+Materials Science Building
+
+42
+00:02:18,542 --> 00:02:20,542
+土木交通实验楼
+Civil and Transportation Engineering Labs
+
+43
+00:02:20,667 --> 00:02:23,292
+交通学院
+School of Transportation
+
+44
+00:02:23,417 --> 00:02:27,000
+土木交通教学科研楼
+Civil and Transportation Engineering Complex
+
+45
+00:02:27,583 --> 00:02:32,917
+土木工程大楼
+Civil Engineering Building

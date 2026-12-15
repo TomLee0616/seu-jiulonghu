@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>湖光之上 · 东南大学九龙湖校区虚拟过山车</title>
+  <meta name="description" content="从东南大学南门出发，越过李文正图书馆前的大草坪，绕行九龙湖，在土木工程学院下车。观看第一视角影片，或进入三维校园自由漫游。">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta property="og:title" content="湖光之上 · 东南大学九龙湖校区虚拟过山车">
+  <meta property="og:description" content="8.80 公里的虚拟轨道，2 分 48 秒的第一视角旅程。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tomlee0616.github.io/seu-jiulonghu/media/cover.jpg">
+  <meta property="og:image:alt" content="过山车轨道从大草坪上空延伸至李文正图书馆">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="media/cover.jpg" fetchpriority="high">
+  <script defer src="tour.js"></script>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3V16M6 10 12 16 18 10M4 16V21H20V16"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="icon.svg" width="40" height="40" alt=""><div>东南大学九龙湖校区<small lang="en">SOUTHEAST UNIVERSITY · NANJING</small></div></div>
+  <nav aria-label="主导航">
+    <a href="explore/">三维校园</a><a href="guide/">互动导览</a><a href="#downloads">下载</a>
+    <a href="https://github.com/TomLee0616/seu-jiulonghu" class="repo" aria-label="GitHub 项目仓库">GitHub <svg><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div class="headline">
+    <h1>湖光之上</h1><span lang="en">Above Jiulonghu</span>
+    <div class="facts"><span>第一视角</span><i></i><span>8.80 km 虚拟轨道</span><i></i><span>45 处地标</span></div>
+  </div>
+  <section class="theater" aria-label="湖光之上 · 校园漫游影片">
+    <div class="player">
+      <video preload="none" src="media/jiulonghu.mp4" controls playsinline poster="media/cover.jpg" aria-label="东南大学九龙湖校区第一视角影片，含中英文地名、音乐和环境音">
+        <a href="media/jiulonghu.mp4">下载影片</a>
+      </video>
+      <button type="button" id="begin" hidden aria-label="播放影片，时长 2 分 48 秒">
+        <span class="intro"><span class="play"><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></svg></span>
+        <span>播放影片<small>02:48　 /　 720P</small></span></span>
+      </button>
+      <div class="fallback" hidden role="alert">影片加载失败，可前往<a href="guide/">互动导览</a>查看沿途选帧，或<a href="media/jiulonghu.mp4" download>下载影片</a>。</div>
+    </div>
+    <aside aria-label="影片分章">
+      <div class="chapter-title"><h2>沿途章节</h2><span id="counter">00:00 / 02:48</span></div>
+      <div class="list"><div id="chapters"></div></div>
+      <noscript>启用 JavaScript 后可按章节跳转。</noscript>
+    </aside>
+  </section>
+  <div class="actions">
+    <p>从南门出发，沿中央大道缓缓爬升。大草坪在脚下铺开，轨道掠过九曲桥，贴着九龙湖转弯。最后在土木教学科研楼北门下车，走向院名墙。</p>
+    <div class="entry">
+      <a href="explore/" class="primary"><svg><use href="#cube"/></svg>进入三维校园</a>
+      <a href="guide/"><svg><use href="#route"/></svg>跟随路线</a>
+    </div>
+  </div>
+  <section class="frames" aria-label="影片与模型选景">
+    <a href="media/carriage.jpg"><img src="media/carriage.jpg" width="1920" height="1080" alt="湖光号车厢的车外视角" loading="lazy"><span>湖光号 <em lang="en">The Ride</em><svg><use href="#arrow"/></svg></span></a>
+    <a href="media/lake.jpg"><img src="media/lake.jpg" width="1920" height="1080" alt="从校园轨道上望向九龙湖水面" loading="lazy"><span>九龙湖 <em lang="en">Jiulong Lake</em><svg><use href="#arrow"/></svg></span></a>
+    <a href="media/arrival.jpg"><img src="media/arrival.jpg" width="1920" height="1080" alt="终点土木工程学院院名墙" loading="lazy"><span>土木工程学院 <em lang="en">Civil Engineering</em><svg><use href="#arrow"/></svg></span></a>
+  </section>
+  <section id="downloads">
+    <h2>作品下载</h2>
+    <div class="files">
+      <a href="media/jiulonghu.mp4" download="SEU_Jiulonghu_720p.mp4">第一视角影片<small>720p · MP4 · 78.2 MiB</small><svg><use href="#down"/></svg></a>
+      <a href="media/cover-4k.jpg" download="SEU_Library_Lawn_Cover_4K.jpg">图书馆与大草坪<small>4K · JPG · 2.9 MiB</small><svg><use href="#down"/></svg></a>
+      <a href="media/route.png" download="SEU_Route.png">全程路线图<small>PNG · 2.4 MiB</small><svg><use href="#down"/></svg></a>
+      <a href="media/jiulonghu.srt" download="SEU_Jiulonghu.srt">双语地名字幕<small>SRT · 3.2 KiB</small><svg><use href="#down"/></svg></a>
+      <a href="media/above-jiulonghu.mp3" download="Above_Jiulonghu.mp3">湖光之上 · 原声<small>MP3 · 5.1 MiB</small><svg><use href="#down"/></svg></a>
+      <a href="data/Track.geojson" download="SEU_Track.geojson">虚拟轨道中心线<small>GeoJSON · 231 KiB</small><svg><use href="#down"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>独立创作的虚拟校园漫游。部分楼高、建筑细节与植栽为估算，轨道为艺术设计。<br>本作品与校方无隶属关系，请勿用于实地导航或工程设计。</p>
+  <p>地图 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br>
+  <a href="credits/sources.txt">资料与署名</a>　<a href="data/说明.txt">空间数据说明</a>　<a href="https://github.com/TomLee0616/seu-jiulonghu">GitHub ↗</a></p>
+</footer>
+</body>
+</html>

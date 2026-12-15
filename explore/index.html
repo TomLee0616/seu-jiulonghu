@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102c30">
+<title>湖光之上 · 东南大学九龙湖校区三维漫游</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="crest" viewBox="0 0 50 50"><g fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="25" cy="25" r="23"/><path d="M6 29C23 29 21 20 29 20S38 27 45 27M7 34C24 34 22 25 30 25S39 32 44 32M10 38C23 39 24 30 31 30S37 36 41 36"/><circle cx="17" cy="16" r="5" stroke="none" fill="currentColor"/></g></symbol>
+</svg>
+<canvas id="stage" aria-label="东南大学九龙湖校区三维校园。自由观察模式下可拖动旋转，滚动缩放，点击建筑查看信息。" tabindex="0"></canvas>
+<div id="veil"></div>
+<svg id="travelLine" hidden aria-hidden="true"><path id="courseBack"/><path id="courseFront"/><circle r="5.5" id="indicator"/></svg>
+<div id="pins"></div>
+<header class="hud">
+ <div class="brand"><button id="home" aria-label="回到全校视图" title="回到全校视图"><svg class="logo" viewBox="0 0 50 50"><use href="#crest"/></svg></button><div><b>湖光之上</b><nav class="site-nav" aria-label="站点导航"><a href="../">首页</a><a href="../guide/">路线导览</a></nav></div></div>
+ <nav class="modes" aria-label="浏览视角">
+  <button type="button" data-mode="0" data-icon="orbit" aria-pressed="true">自由观察</button>
+  <button type="button" data-mode="1" data-icon="ride" aria-pressed="false">第一视角</button>
+  <button type="button" data-mode="2" data-icon="car" aria-pressed="false">车外跟拍</button>
+ </nav>
+ <div class="utils">
+  <button class="floatButton" id="showIndex" data-icon="index">地点目录</button>
+  <button class="icoOnly" id="settingsBtn" data-icon="sun" title="光照与显示" aria-label="光照与显示"></button>
+  <button class="icoOnly" id="help" data-icon="help" title="操作与来源" aria-label="操作与来源"></button>
+ </div>
+</header>
+<div class="glass hud" id="mininav" hidden>
+ <svg viewBox="-810 -722 1930 1570" aria-hidden="true">
+  <path id="routeMap"/><path id="travelled"/><path d="M0 -77 L49 53 L0 32 L-49 53 Z" id="position"/>
+  <text x="1034" y="-548" id="mapNorth">N</text>
+ </svg>
+ <button id="mapHide">行车路线<span data-icon="close"></span></button>
+</div>
+<div id="palette" class="hud">
+ <button id="orient" class="glass" title="校区轴线朝上" aria-label="校区轴线朝上"><svg viewBox="0 0 46 46" id="look"><text x="23" y="10" text-anchor="middle">N</text><path d="M22.9 13L18.4 26H27.4Z" fill="#ffd089"/><path d="M22.9 39L18.4 26H27.4Z" fill="#faf9e8b0"/></svg></button>
+ <div class="tools">
+  <button id="zoomIn" data-icon="plus" aria-label="放大" title="放大"></button>
+  <button id="zoomOut" data-icon="minus" aria-label="缩小" title="缩小"></button>
+  <hr><button id="resetView" data-icon="frame" aria-label="全校鸟瞰" title="全校鸟瞰"></button>
+  <button id="pinsBtn" data-icon="pin" aria-label="地图标记" title="地图标记" aria-pressed="true"></button>
+  <button id="mapBtn" data-icon="route" aria-label="行车路线" title="行车路线" aria-pressed="false"></button>
+ </div>
+</div>
+<div id="spinner" aria-hidden="true" class="hud">细化中</div>
+<div class="hud" id="hero">
+ <div id="titles">
+  <div id="sceneNote">校园鸟瞰</div>
+  <h1 id="cn">东南大学九龙湖校区</h1>
+  <p id="en" lang="en">Southeast University · Jiulonghu Campus</p>
+ </div>
+ <div class="actions">
+  <button id="goFinal" class="floatButton" data-icon="focus">院名墙</button>
+  <button id="special" class="primary" data-icon="go">南门出发</button>
+ </div>
+</div>
+<div id="dock" class="hud">
+ <div id="timeLine">
+  <div class="timelineFill" id="fill"></div><div id="beats"></div>
+  <input id="scrub" type="range" min="0" max="168" step="0.01" value="0" aria-label="行车时间">
+  <span id="timeBubble" hidden></span>
+ </div>
+ <div class="bar">
+  <div class="transport">
+   <button id="play" aria-label="播放" title="播放或暂停 · 空格" data-icon="play"></button>
+   <button id="previous" aria-label="上一地点" title="上一地点 · 向左" data-icon="prev"></button>
+   <button id="next" aria-label="下一地点" title="下一地点 · 向右" data-icon="next"></button>
+   <div class="timing"><time id="clock">00:00</time><span>/</span><span>02:48</span></div>
+   <button id="rate" aria-label="播放倍速" title="播放倍速">1×</button>
+   <button id="sound" aria-label="声音" title="音乐与环境音" data-icon="mute" aria-pressed="false"></button>
+  </div>
+  <div class="trailTools">
+   <div class="telemetry"><span id="heightLine">视点高度<b id="height">0</b> m</span><span>里程<b id="length">0.00</b> km</span></div>
+   <button id="hideUi" data-icon="eye" aria-label="隐藏界面，轻点画面恢复" title="隐藏界面，点画面恢复 · H"></button>
+   <button id="full" data-icon="full" aria-label="全屏" title="全屏 · F"></button>
+  </div>
+ </div>
+ <div id="credit">© <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></div>
+</div>
+<section id="inspect" class="infoBox glass hud" hidden>
+ <div class="panelhead"><h2 id="objName"></h2><button id="undoPick" aria-label="取消选中" class="iconOnly" data-icon="close"></button></div>
+ <p id="objInfo"></p><p id="objLoc"></p>
+ <a id="osm" target="_blank" rel="noopener noreferrer"></a>
+ <div class="row"><button id="frameObj">居中观察</button><button id="fromRail" hidden>轨上观察</button><button id="focusBtn">关闭高亮</button></div>
+</section>
+<dialog id="directory" aria-labelledby="directoryTitle">
+ <div class="panelhead"><h2 id="directoryTitle">地点目录</h2><button class="iconOnly" aria-label="关闭" data-icon="close" data-end></button></div>
+ <div class="seg"><button aria-pressed="true" id="cueTab">漫游路线 · 45</button><button aria-pressed="false" id="objectTab">模型对象 · 203</button></div>
+ <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="搜索地点或建筑" placeholder="搜索中英文名称或编号" autocomplete="off"></label>
+ <div id="items"></div><p id="empty" hidden>没有匹配的地点</p>
+ <div id="libraryFoot"><span id="resultCount"></span><button id="wallBtn">直达院名墙</button><button id="allBtn">全校视图</button></div>
+</dialog>
+<dialog class="notes" id="settings" aria-labelledby="settingsTitle">
+ <div class="panelhead"><h2 id="settingsTitle">光照与显示</h2><button class="iconOnly" data-icon="close" aria-label="关闭" data-end></button></div>
+ <p class="optTitle">太阳位置</p>
+ <div class="seg"><button data-sun="0">晨光</button><button data-sun="1">日中</button><button data-sun="2" aria-pressed="true">午后</button></div>
+ <button class="opts" data-option="rail">过山车与轨道</button>
+ <button class="opts" data-option="trees">校园植被</button>
+ <button class="opts" data-option="shadow">日照阴影</button>
+ <button class="opts" data-option="compact">轻量模式</button>
+ <small id="advice">拖动或播放时自动简化远景，暂停后恢复更多细节。日照为艺术预设。</small>
+</dialog>
+<dialog id="info" class="notes" aria-labelledby="infoTitle">
+ <div class="panelhead"><h2 id="infoTitle">在九龙湖漫游</h2><button class="iconOnly" data-icon="close" aria-label="关闭" data-end></button></div>
+ <p>从南门上车，在土木教学科研楼北门下车。全程 2 分 48 秒，沿途标注 45 处地标和片区。目录末尾有三个收尾机位，可直接查看北门、入口和院名墙。</p>
+ <h3>观察模型</h3>
+ <p>拖动旋转，滚轮或双指捏合缩放。右键拖动、按住 Shift 拖动或双指拖动可平移。点选楼宇查看模型参数，双击可居中。选择左上角标志回到鸟瞰。点右侧路线图标可叠加轨道走向。地点目录也能检索 203 组模型对象。点“轨上观察”可跳到能看见这栋建筑的乘车位置，转头看楼。选“继续乘车”回到行驶方向。少数被遮挡的附楼只提供自由观察。</p>
+ <h3>乘车</h3>
+ <p>空格播放或暂停，← 和 → 切换地点。可随时更换第一视角与车外机位。点按扬声器可开启配乐及环境音。H 隐藏界面，单击画面恢复。F 切换全屏。</p>
+ <h3>名称与编号</h3>
+ <p>搜索支持中英文楼名和模型编号。输入编号再按回车可直达相应模型。英文名供辨认，部分为意译。附楼的四位数字取自地图要素编号末尾，供模型内区分。编号 139 的地图名与所在片区不一致，按区域显示为“梅园片区宿舍”。</p>
+ <h3>制作与精度</h3>
+ <p>基于<a href="https://jbjsc.seu.edu.cn/2025/0630/c44712a534647/page.htm" target="_blank" rel="noopener noreferrer">校方总平面图</a>、公开照片和地图重建。建筑高度、立面、绿化和室内空间含估算。终点字样参考<a href="https://oic.seu.edu.cn/2026/0326/c12440a559519/page.htm" target="_blank" rel="noopener noreferrer">校方活动照片</a>。校名、院名和标志的相应权益归权利人。</p>
+ <small>独立视觉作品。模型未接入实测点云或实时数据，虚构轨道及速度仅用于展示。WebGL 2 版按设备性能调整细节，植被和远景均有简化，流畅观影及片尾拉焦请使用配套 MP4。</small>
+ <small>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>。天空环境由 Greg Zaal 与 Jarod Guest 制作，<a href="https://polyhaven.com/a/kloppenheim_06_puresky" target="_blank" rel="noopener noreferrer">Poly Haven</a> · CC0。原创配乐《湖光之上》采用 VCSL 和 VSCO 2 CE 的 CC0 音色。</small>
+</dialog>
+<div id="notification" role="status" hidden></div>
+<audio id="score" src="./ride.mp3" preload="metadata"></audio>
+<div id="start" role="status">
+ <svg class="logo" viewBox="0 0 50 50"><use href="#crest"/></svg><h2>湖光之上</h2><span class="en">ABOVE JIULONGHU</span>
+ <div id="loadbar"><div id="loadsize"></div></div>
+ <p id="statusMsg">东南大学九龙湖校区 · 正在载入三维场景</p>
+ <button class="floatButton" id="retry" hidden>重新载入</button>
+ <nav class="site-nav" aria-label="站点导航"><a href="../">首页</a><a href="../guide/">路线导览</a></nav>
+ <noscript>请使用启用 JavaScript 和 WebGL 2 的浏览器打开。</noscript>
+</div>
+<script src="./scene.js"></script>
+<script src="./shaders.js"></script>
+<script src="./engine.js"></script>
+<script src="./controls.js"></script>
+</body>
+</html>

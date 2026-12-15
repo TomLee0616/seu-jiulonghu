@@ -1,0 +1,112 @@
+东南大学九龙湖校区  /  参考与署名
+
+东南大学及下属单位的公开资料用于核对位置、造型、字样与楼层。校名、院名和标志用于场景识别，相应权益归各权利人。
+这是一部独立创作的虚拟漫游，未作校方出品或官方测绘成果的表示。
+地图、照片和建筑资料记录的时点不同，片中并非某一天校园的完整状态。
+
+
+校区与建筑
+
+01  规划总平面图，2025 年 6 月 30 日
+https://jbjsc.seu.edu.cn/2025/0630/c44712a534647/page.htm
+
+02  九龙湖校区的建设、轴线与布局
+https://history.seu.edu.cn/2025/1125/c18652a546721/page.htm
+
+03  南门与学校入口的构图参考
+https://zwc.seu.edu.cn/2013/1210/c4322a39985/page.htm
+
+04  李文正图书馆
+https://www.seu.edu.cn/2013/1203/c124a52493/page.htm
+
+05  校园风光与水岸
+https://smse.seu.edu.cn/xyfg/list.htm
+
+06  至善亭落成和外形
+https://fzwyh.seu.edu.cn/2024/0612/c12368a493669/page.htm
+
+07  焦廷标馆和大学生活动中心
+https://jbjsc.seu.edu.cn/2012/0530/c18724a202531/page.htm
+
+08  体育设施参考
+https://seuef.seu.edu.cn/2010/0602/c989a16751/page.htm
+
+09  宿舍片区、运动场与迎新地名
+https://physics.seu.edu.cn/2022/1005/c23177a422325/page.psp
+
+10  新工科综合楼，按公开建设信息推演
+https://jbjsc.seu.edu.cn/2026/0527/c18723a571825/page.htm
+
+
+土木与交通
+
+11  土木交通教学科研楼建设记录
+https://jbjsc.seu.edu.cn/18524/list.htm
+
+12  主体结构封顶，北楼 16 层、南楼 14 层及四联跨试验大厅
+https://www.seu.edu.cn/2015/0104/c154a114263/page.htm
+
+13  北门及组团东入口照片，2016 年 2 月
+https://civil.seu.edu.cn/2016/0226/c1250a146113/page.htm
+
+14  竣工后两座塔楼、裙房及试验厅外形
+https://jbjsc.seu.edu.cn/2017/0920/c18724a198634/page.htm
+
+15  土木工程学院联系地址，土木教学科研楼
+https://civil.seu.edu.cn/10492/
+
+16  土木工程学院院徽
+https://civil.seu.edu.cn/yh/list.htm
+
+17  校方活动照片中的院名墙，2026 年 3 月
+https://oic.seu.edu.cn/2026/0326/c12440a559519/page.htm
+
+18  东南大学标准字规范
+https://www.seu.edu.cn/bzzgf/list.htm
+
+19  东南大学校标规范
+https://www.seu.edu.cn/xbgf/list.htm
+
+
+空间数据
+
+20  © OpenStreetMap contributors · ODbL 1.0
+https://www.openstreetmap.org/copyright
+
+21  OpenStreetMap 数据提取范围
+https://api.openstreetmap.org/api/0.6/map?bbox=118.796,31.874,118.839,31.905
+
+22  Open Database License 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+
+
+环境与音色
+
+23  天空环境 Kloppenheim 06 Pure Sky · Greg Zaal 与 Jarod Guest · Poly Haven · CC0
+https://polyhaven.com/a/kloppenheim_06_puresky
+
+24  Versilian Community Sample Library · CC0
+https://github.com/sgossner/VCSL
+
+25  Versilian Studios Chamber Orchestra 2 Community Edition · CC0
+https://github.com/sgossner/VSCO-2-CE
+
+26  CC0 公共领域贡献声明
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+字幕字体
+
+27  Noto Serif SC · SIL OFL 1.1
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+
+28  Manrope · SIL OFL 1.1
+https://github.com/google/fonts/tree/main/ofl/manrope
+
+地图数据说明
+
+配套资料中的 projected.json 保留本次提取的地图要素编号、主要标签与本地平面坐标。
+地图数据取自 OpenStreetMap，© OpenStreetMap contributors。经投影、筛选和裁切的地理数据仍以 ODbL 1.0 提供。
+本地等距方位投影以 31.8898437993° N、118.8140550311° E 为原点。坐标以米计，轴向按校园主轴旋转 3.39335°。
+道路宽度、植被、建筑材质、泛光与远景环境为视觉重建。轨道、行车节奏、音乐与镜头由本片自行设计。
+录音采用采样乐器和程序合成声场，未使用现场采音。
